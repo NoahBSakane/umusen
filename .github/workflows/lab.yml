@@ -1,0 +1,22 @@
+name: Lab
+
+# Build the lab channel with the workflow of myusen and publish it in the
+# releases of this repository, with this repository's own token.
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: builds/<name> to build (empty = every build with lab pins)
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  lab:
+    uses: NoahBSakane/myusen/.github/workflows/build.yml@main
+    with:
+      build: ${{ inputs.build }}
